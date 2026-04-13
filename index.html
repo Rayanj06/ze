@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mangez-Moi | Réservation Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+:root { --gold:#c9a96e; }
+body { margin:0; font-family:Inter; background:#050505; color:white; }
+header { position:fixed; width:100%; padding:20px 50px; display:flex; justify-content:space-between; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); z-index:1000; }
+header h1 { color:var(--gold); font-family:Playfair Display; }
+.hero { height:100vh; background:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover; display:flex; align-items:center; justify-content:center; text-align:center; }
+.hero h2 { font-size:4rem; }
+.btn { background:var(--gold); padding:15px 30px; border:none; cursor:pointer; }
+.section { padding:120px 10%; }
+input, select { width:100%; padding:10px; margin:10px 0; }
+iframe { width:100%; height:300px; border:0; }
+.review { background:#111; padding:20px; margin:10px 0; border-left:3px solid var(--gold); }
+</style>
+</head>
+
+<body>
+<header><h1>Mangez-Moi</h1></header>
+
+<section class="hero">
+  <div>
+    <h2>Réservez une expérience unique</h2>
+    <button class="btn" onclick="scrollToRes()">Réserver</button>
+  </div>
+</section>
+
+<!-- RESERVATION AVEC PAIEMENT SIMULE -->
+<section class="section" id="res">
+  <h2>Réservation en ligne</h2>
+  <form onsubmit="handleBooking(event)">
+    <input placeholder="Nom" required>
+    <input type="email" placeholder="Email" required>
+    <input type="date" required>
+    <input type="time" required>
+    <select>
+      <option>2 personnes</option>
+      <option>4 personnes</option>
+      <option>6 personnes</option>
+    </select>
+    <button class="btn">Réserver & payer</button>
+  </form>
+</section>
+
+<!-- GOOGLE MAPS -->
+<section class="section">
+  <h2>Nous trouver</h2>
+  <iframe src="https://www.google.com/maps?q=Nice&output=embed"></iframe>
+</section>
+
+<!-- AVIS DYNAMIQUES SIMULES -->
+<section class="section">
+  <h2>Avis clients</h2>
+  <div id="reviews"></div>
+</section>
+
+<footer>
+  <p>© 2026 Mangez-Moi</p>
+</footer>
+
+<script>
+function scrollToRes(){ document.getElementById('res').scrollIntoView({behavior:'smooth'}); }
+
+// Simulation paiement + email
+function handleBooking(e){
+  e.preventDefault();
+  alert("Paiement sécurisé effectué ✔️\nEmail de confirmation envoyé !");
+}
+
+// Simulation avis Google
+const fakeReviews = [
+  "⭐⭐⭐⭐⭐ Incroyable expérience",
+  "⭐⭐⭐⭐⭐ Service parfait",
+  "⭐⭐⭐⭐⭐ Meilleur resto de Nice"
+];
+
+const container = document.getElementById('reviews');
+fakeReviews.forEach(r => {
+  const div = document.createElement('div');
+  div.className='review';
+  div.innerText = r;
+  container.appendChild(div);
+});
+
+// Animations GSAP
+gsap.from(".hero h2", {y:80, opacity:0, duration:1});
+
+</script>
+
+</body>
+</html>
